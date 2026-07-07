@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-primary: #1F7A5A;
+  --color-primary-light: #4CAF8C;
+  --color-night: #1E3A5F;
+  --color-gold: #D4AF37;
+  --color-bg-sand: #FEFCF5;
+  --color-text-dark: #1F2A3A;
+  --card-bg: #FFFFFF;
+  --card-border: rgba(31, 122, 90, 0.1);
+  --text-muted: #78716c;
+  --header-bg: #FEFCF5;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-arabic: "Amiri", serif;
+  --font-arabic-ui: "Noto Naskh Arabic", sans-serif;
+}
+
+.theme-sepia {
+  --color-bg-sand: #FAF5EB;
+  --color-text-dark: #3E3225;
+  --card-bg: #FAF5EB;
+  --card-border: rgba(139, 94, 60, 0.2);
+  --text-muted: #8A7B6E;
+  --header-bg: #FAF5EB;
+}
+
+.theme-nocturnal {
+  --color-bg-sand: #0F172A;
+  --color-text-dark: #F1F5F9;
+  --card-bg: #1E293B;
+  --card-border: rgba(148, 163, 184, 0.15);
+  --text-muted: #94A3B8;
+  --header-bg: #1E293B;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-sand);
+    color: var(--color-text-dark);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Custom scrollbar for beautiful premium UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom micro-animations */
+@keyframes pulse-light {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-light {
+  animation: pulse-light 4s infinite ease-in-out;
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 4px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 12px rgba(212, 175, 55, 0.6), 0 0 20px rgba(31, 122, 90, 0.3);
+  }
+}
+
+.animate-glow {
+  animation: glow 3s infinite ease-in-out;
+}
+
+/* Optimized landscape experience on very short viewports (mobile landscape) */
+@media (max-height: 560px) and (orientation: landscape) {
+  header {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+  header h1 {
+    font-size: 0.95rem !important;
+  }
+  header p {
+    display: none !important;
+  }
+  
+  /* Mobile Bottom Navigation optimizing space */
+  nav.bottom-nav {
+    padding-top: 0.15rem !important;
+    padding-bottom: 0.15rem !important;
+  }
+  nav.bottom-nav button {
+    gap: 0 !important;
+  }
+  nav.bottom-nav button span {
+    font-size: 8px !important;
+    margin-top: 0 !important;
+    display: none !important; /* Hide labels to maximize area */
+  }
+  nav.bottom-nav button svg {
+    width: 1.15rem !important;
+    height: 1.15rem !important;
+  }
+
+  /* Make sure internal scrolls have comfortable boundaries */
+  .py-6 {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  .py-8 {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-y-reverse: 0;
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-y-reverse: 0;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  /* Compact page headers in landscape to maximize scrolling area */
+  .flex-1 > div.shrink-0 {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+  .flex-1 > div.shrink-0 h2 {
+    font-size: 0.95rem !important;
+  }
+  .flex-1 > div.shrink-0 p {
+    display: none !important; /* Hide subtitle descriptions */
+  }
+  /* Force flex-row in headers for Feed, etc to align titles with category filters */
+  .flex-1 > div.shrink-0.flex-col {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .flex-1 > div.shrink-0 .sm\:hidden.w-full {
+    width: auto !important;
+  }
+  
+   /* Generous, comfortable chat input dimensions for mobile landscape orientation */
+  textarea.chat-input-textarea {
+    min-height: 52px !important;
+    height: 52px !important;
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+    font-size: 0.85rem !important;
+  }
+  
+  /* Ensure general non-chat textareas (like post creation) have spacious dimensions */
+  textarea:not(.chat-input-textarea) {
+    min-height: 110px !important;
+    height: auto !important;
+    padding: 0.75rem !important;
+    font-size: 0.875rem !important;
+  }
+
+  form button {
+    padding: 0.75rem !important;
+    min-height: 44px !important;
+  }
+  form button svg {
+    width: 1.15rem !important;
+    height: 1.15rem !important;
+  }
+  p.text-\[9px\] {
+    display: none !important; /* Hide small policy footnotes in chat in landscape */
+  }
+}

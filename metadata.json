@@ -1,0 +1,8 @@
+{
+  "name": "Ummah",
+  "description": "Une plateforme sociale musulmane moderne qui permet aux utilisateurs de partager du contenu spirituel, se connecter avec la communauté, apprendre et évoluer spirituellement dans un environnement simple, engageant et évolutif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
